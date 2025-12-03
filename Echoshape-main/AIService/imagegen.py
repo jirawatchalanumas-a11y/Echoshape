@@ -1,0 +1,28 @@
+from openai import OpenAI
+client = OpenAI(api_key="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") # Add your API key here
+
+
+def generate_image(prompt):
+    try:
+        response = client.images.generate(
+            model="dall-e-3",
+            prompt="genarated this image " + prompt,
+            size="1024x1024",
+            quality="standard",
+            n=1,
+        )
+        #return "https://i.kym-cdn.com/entries/icons/original/000/036/070/cover5.jpg"
+        return response.data[0].url
+    except Exception as e:
+        print("Error generating image:",e)
+        print("Try again with DALL-E 2")
+        response = client.images.generate(
+            model="dall-e-2",
+            prompt="genarated this image " + prompt,
+            size="1024x1024",
+            quality="standard",
+            n=1,
+        )
+        #return "https://i.kym-cdn.com/entries/icons/original/000/036/070/cover5.jpg"
+        return response.data[0].url
+
